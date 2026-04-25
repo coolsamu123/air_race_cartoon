@@ -77,7 +77,13 @@ export function TransitionScreen() {
                   transition={{ duration: 0.4, delay: 0.15 + idx * 0.06 }}
                   className="flex flex-col items-center"
                 >
-                  <Avatar folder={p.avatarFolder} level={getLevel(idx)} size={100} />
+                  <Avatar
+                    folder={p.avatarFolder}
+                    level={getLevel(idx)}
+                    size={100}
+                    move={p.move}
+                    staticPose={p.staticPose}
+                  />
                   <p className="mt-1 font-display text-sm tracking-wide text-white/80">
                     {p.name}
                   </p>

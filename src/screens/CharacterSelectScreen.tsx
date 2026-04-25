@@ -53,7 +53,9 @@ export function CharacterSelectScreen() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4">
           {participants.map((p, idx) => {
             const done = isParticipantDone(idx)
-            const level = done ? getLevel(idx) : 1
+            // Default presentation pose is level 2 (lean) — once the
+            // participant finishes the quiz, show their earned level.
+            const level = done ? getLevel(idx) : 2
             return (
               <motion.button
                 key={p.id}
@@ -83,7 +85,13 @@ export function CharacterSelectScreen() {
                   }}
                 />
                 <div className="relative">
-                  <Avatar folder={p.avatarFolder} level={level} size={140} />
+                  <Avatar
+                    folder={p.avatarFolder}
+                    level={level}
+                    size={140}
+                    move={done ? undefined : p.move}
+                    staticPose={done ? undefined : p.staticPose}
+                  />
                   {done && (
                     <motion.div
                       initial={{ scale: 0 }}
